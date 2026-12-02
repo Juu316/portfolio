@@ -49,7 +49,7 @@ type size or spacing.
 - **Palette** ("Forest and lime"): dark ground `#0F1F10`, ink `#FFFFFF`,
   muted `#A7B1A7`, surface `#1A321B`; sheets `#FFFFFF` with ink `#0F1F10`,
   soft ink `#4A574B`, tone step `#E8EEE5`; field `#000000`; lime `#C6F19D`
-  only on small squares (the main action, the stamp mount, selection).
+  only on small squares (the main action, selection).
   Light (`:root[data-theme="light"]`): ground `#DDE6D7`, ink `#0F1F10`,
   muted `#3F4D40`, surface `#CBD8C4`, field `#0F1F10`.
 - **Project accents** are the clients' real brand colours. `--accent` is the
@@ -96,10 +96,8 @@ type size or spacing.
   open) and shows GitHub's dark day bubble on hover ("3 contributions on
   October 15th."). If that API fails, the build-time calendar stays. Tests mock
   the API; never let them depend on it. It is the page's one live thing.
-- **Pictures:** the clients' own screenshots, plus one found photograph: the
-  footer stamp, "2024-10-18 Ulaanbaatar 1" by Alexkom000 (CC BY 4.0, Wikimedia
-  Commons), credited in the footer imprint. A found picture never stands in
-  for a client's product.
+- **Pictures:** the clients' own screenshots only. The footer stamp photo was
+  removed on the owner's request (2026-12-02); do not add found photographs.
 - **Motion:** CSS-only (no client JS added), all of it behind
   `prefers-reduced-motion: no-preference`:
   - the hero picture crossfades through the client homepages (24s cycle;

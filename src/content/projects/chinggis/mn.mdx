@@ -1,13 +1,14 @@
 ---
 title: "Chinggis Mindset"
-summary: "Курс, видео хичээл нийтлэх, бүртгэлээр нэвтрэх, зөвшөөрөлтэй хэрэглэгчид видео үзүүлэх сайт."
+summary: "Курс, видео хичээл нийтлэх, бүртгэлээр нэвтрэх, Bonum-оор төлбөр авах, зөвшөөрөлтэй хэрэглэгчид видео үзүүлэх сайт."
 client: "Chinggis Mindset"
 role: "Full-stack хөгжүүлэгч"
 period: "2026"
 year: 2026
 order: 0
 url: https://chinggis-mindset.com
-stack: [SvelteKit, Svelte 5, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM, Better Auth]
+stack:
+  [SvelteKit, Svelte 5, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM, Better Auth, Bonum]
 accent: chinggis
 size: full
 cover: ../../../assets/projects/chinggis/home.webp
@@ -21,16 +22,16 @@ import mobile from "../../../assets/projects/chinggis/home-mobile.webp";
 ## Танилцуулга
 
 Chinggis Mindset видео хичээлийг дангаар нь болон курс болгон нийтэлдэг. Зочид хичээл, үнийг
-үзэж, үзэх эрхтэй бүртгэлээрээ нэвтэрсэн хэрэглэгчид видеог тоглуулна. Одоогоор худалдан авах
-хүсэлтийг Facebook рүү чиглүүлж, админ үзэх эрхийг сайтаас олгодог. Шууд төлбөрийн систем хараахан
-холбогдоогүй.
-{/* src: chinggis README.md; src/routes/+page.svelte; src/routes/admin/access/+page.server.ts */}
+үзэж, үзэх эрхтэй бүртгэлээрээ нэвтэрсэн хэрэглэгчид видеог тоглуулна. Худалдан авагч курс эсвэл
+дан хичээлийн төлбөрийг Bonum-ын төлбөрийн хуудсаар (QPay, банкны апп, карт) төлнө. Админ мөн
+үзэх эрхийг гараар олгож болно.
+{/* src: chinggis src/routes/payments/+server.ts; src/lib/server/bonum.ts; src/routes/admin/access/+page.server.ts */}
 
 ## Миний хийсэн ажил
 
-SvelteKit сайт, курс болон хичээл удирдах админ хэрэгсэл, бүртгэлээр нэвтрэх систем, Cloudflare
-Workers, D1, R2 дээрх хамгаалалттай видео дамжуулалтыг хийсэн.
-{/* src: chinggis git shortlog -sn --all; src/routes/admin/**; src/lib/server/auth.ts; README.md */}
+SvelteKit сайт, курс болон хичээл удирдах админ хэрэгсэл, бүртгэлээр нэвтрэх систем, Bonum
+төлбөр, Cloudflare Workers, D1, R2 дээрх хамгаалалттай видео дамжуулалтыг хийсэн.
+{/* src: chinggis git shortlog -sn --all; src/routes/admin/**; src/lib/server/auth.ts; src/lib/server/bonum.ts; README.md */}
 
 <Decision
   locale="mn"
@@ -65,6 +66,18 @@ Workers, D1, R2 дээрх хамгаалалттай видео дамжуул�
   {/* src: chinggis src/lib/server/auth.ts; src/lib/server/crypto.ts; src/routes/signin/+page.server.ts */}
 </Decision>
 
+<Decision
+  locale="mn"
+  title="Гарын үсэгтэй webhook-оор эрх олгох"
+  problem="Bonum худалдан авагчийг буцаадаг хуудсыг хааж эсвэл хуурамчаар нээж болох тул төлбөр амжилттай эсэхийг тэр хуудас шийдэж болохгүй."
+  tradeoff="Bonum-ын webhook ирэх хүртэл худалдан авагч хүлээгдэж буй төлөв харж магадгүй. Bonum-ын нэхэмжлэлийн дугаар API болон webhook-д өөр байдаг тул төлбөрийг өөрийн дугаар, дүнгээр нь тулгана."
+>
+  Webhook нь Bonum-ын HMAC-SHA256 шалгах кодыг шалгаад курс эсвэл хичээлийн эрхийг олгож, төлбөрийг
+  төлөгдсөн гэж тэмдэглэнэ. Эрхийг эхэлж олгож, давтагдсан хүсэлтийг үл тоодог тул дахин ирсэн
+  webhook ажлыг дуусгах ба эрхийг хоёр дахин олгохгүй. Буцах хуудас зөвхөн үр дүнг харуулна.
+  {/* src: chinggis src/routes/api/bonum/webhook/+server.ts; src/lib/server/bonumWebhook.ts; src/lib/server/bonum.ts settle(); commit d5fe69f */}
+</Decision>
+
 <Shot
   src={mobile}
   device="mobile"
@@ -74,6 +87,6 @@ Workers, D1, R2 дээрх хамгаалалттай видео дамжуул�
 
 ## Үр дүн
 
-chinggis-mindset.com сайт ажиллаж байна. Админууд хичээл, курс нийтэлж, хэрэглэгчдэд үзэх эрх
-олгож чадна. Худалдан авалт одоогоор гараар явагддаг; төлбөрийн системийг дараа холбоно.
-{/* src: live site, 2026-11-23; chinggis README.md; src/routes/admin/access/+page.server.ts */}
+chinggis-mindset.com сайт ажиллаж байна. Админууд хичээл, курс нийтэлж, худалдан авагчид
+Bonum-оор төлбөрөө төлөөд webhook ирмэгц үзэх эрхтэй болно.
+{/* src: live site, 2026-11-23; payments working per the owner, 2026-12-02; chinggis src/lib/server/bonum.ts */}

@@ -1,23 +1,16 @@
 ---
-import { Picture } from "astro:assets";
 import { t, type Locale } from "../i18n/ui";
 import { person } from "../data/site";
 import { scallops } from "../lib/edges";
-// src: Wikimedia Commons, "2024-10-18 Ulaanbaatar 1" by Alexkom000, CC BY 4.0.
-import stamp from "../assets/world/ulaanbaatar.jpg";
 
 interface Props {
   locale: Locale;
 }
 
-/* The back of the card: a sign-off on the left, the address on the right, a stamp. */
+/* The back of the card: a sign-off on the left, the address on the right. */
 const { locale } = Astro.props;
 const tel = `+976${person.phone}`;
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
-const credit = {
-  page: "https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg",
-  licence: "https://creativecommons.org/licenses/by/4.0/",
-};
 ---
 
 <footer class="site-footer wrap">
@@ -30,17 +23,6 @@ const credit = {
     </div>
 
     <div class="address">
-      <figure class="stamp">
-        <Picture
-          src={stamp}
-          alt={t(locale, "stampAlt")}
-          widths={[88, 176, 264]}
-          sizes="88px"
-          formats={["avif", "webp"]}
-          fallbackFormat="jpg"
-          loading="lazy"
-        />
-      </figure>
       <ul>
         <li>
           <a href={`mailto:${person.email}`}>{person.email}</a>
@@ -67,9 +49,7 @@ const credit = {
     </div>
 
     <p class="imprint">
-      © {new Date().getFullYear()} {person.name[locale]} · {t(locale, "footerNote")} ·{" "}
-      {t(locale, "stampCredit")} <a href={credit.page}>Alexkom000</a>,{" "}
-      <a href={credit.licence}>CC BY 4.0</a>
+      © {new Date().getFullYear()} {person.name[locale]} · {t(locale, "footerNote")}
     </p>
   </div>
 </footer>
@@ -99,29 +79,6 @@ const credit = {
     margin-bottom: var(--space-4);
   }
 
-  .address {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-5);
-  }
-
-  /* A postage stamp: the photograph on a lime mount. */
-  .stamp {
-    flex: none;
-    width: 88px;
-    padding: 6px;
-    background: var(--lime);
-  }
-
-  .stamp :global(img) {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: 20% 50%;
-  }
-
   ul {
     display: grid;
     gap: var(--space-3);
@@ -140,11 +97,5 @@ const credit = {
     font-size: var(--step--1);
     color: var(--sheet-muted);
     text-align: center;
-  }
-
-  @media (max-width: 29.99rem) {
-    .stamp {
-      width: 64px;
-    }
   }
 </style>

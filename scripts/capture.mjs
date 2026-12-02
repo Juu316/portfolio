@@ -54,8 +54,8 @@ const SHOTS = {
     { name: "home-mobile", url: "https://degfim.nova-shop.workers.dev/", viewport: MOBILE },
   ],
   movie: [
-    { name: "home", url: "https://movie-web-app-vert.vercel.app/", viewport: DESKTOP },
-    { name: "home-mobile", url: "https://movie-web-app-vert.vercel.app/", viewport: MOBILE },
+    { name: "home", url: "https://movie-web-app.magixx.workers.dev/", viewport: DESKTOP },
+    { name: "home-mobile", url: "https://movie-web-app.magixx.workers.dev/", viewport: MOBILE },
   ],
   chinggis: [
     { name: "home", url: "https://chinggis-mindset.com/", viewport: DESKTOP },

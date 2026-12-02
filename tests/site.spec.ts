@@ -269,7 +269,9 @@ test("hero names the live sites and links the clients to their case studies", as
     );
   }
   // Study projects are not shipped client work.
-  await expect(shipped.getByRole("link", { name: "movie-web-app-vert.vercel.app" })).toHaveCount(0);
+  await expect(shipped.getByRole("link", { name: "movie-web-app.magixx.workers.dev" })).toHaveCount(
+    0,
+  );
 });
 
 test("timeline lists work and study newest first; certificates stay hidden while empty", async ({

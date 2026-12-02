@@ -1,13 +1,14 @@
 ---
 title: "Chinggis Mindset"
-summary: "A video lessons site with course publishing, account sign-in and access-controlled playback."
+summary: "A video lessons site with course publishing, account sign-in, Bonum checkout and access-controlled playback."
 client: "Chinggis Mindset"
 role: "Full-stack developer"
 period: "2026"
 year: 2026
 order: 0
 url: https://chinggis-mindset.com
-stack: [SvelteKit, Svelte 5, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM, Better Auth]
+stack:
+  [SvelteKit, Svelte 5, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM, Better Auth, Bonum]
 accent: chinggis
 size: full
 cover: ../../../assets/projects/chinggis/home.webp
@@ -21,16 +22,16 @@ import mobile from "../../../assets/projects/chinggis/home-mobile.webp";
 ## Context
 
 Chinggis Mindset publishes video lessons, both individually and in courses. Visitors can browse the
-catalogue and see prices; signed-in accounts with access can watch the lessons. The site currently
-directs purchase enquiries to Facebook, while an admin grants viewing access in the app. There is
-no integrated checkout yet.
-{/* src: chinggis README.md; src/routes/+page.svelte; src/routes/admin/access/+page.server.ts */}
+catalogue and see prices; signed-in accounts with access can watch the lessons. Buyers pay for a
+course or a standalone lesson through Bonum's hosted checkout (QPay, bank apps or card), and an
+admin can still grant access by hand.
+{/* src: chinggis src/routes/payments/+server.ts; src/lib/server/bonum.ts; src/routes/admin/access/+page.server.ts */}
 
 ## What I built
 
-I built the SvelteKit site, its admin tools for courses and lessons, account sign-in, and protected
-video delivery on Cloudflare Workers, D1 and R2.
-{/* src: chinggis git shortlog -sn --all; src/routes/admin/**; src/lib/server/auth.ts; README.md */}
+I built the SvelteKit site, its admin tools for courses and lessons, account sign-in, Bonum
+payments, and protected video delivery on Cloudflare Workers, D1 and R2.
+{/* src: chinggis git shortlog -sn --all; src/routes/admin/**; src/lib/server/auth.ts; src/lib/server/bonum.ts; README.md */}
 
 <Decision
   locale="en"
@@ -65,6 +66,18 @@ video delivery on Cloudflare Workers, D1 and R2.
   {/* src: chinggis src/lib/server/auth.ts; src/lib/server/crypto.ts; src/routes/signin/+page.server.ts */}
 </Decision>
 
+<Decision
+  locale="en"
+  title="Grant access from the signed webhook"
+  problem="The page Bonum sends the buyer back to can be closed or faked, so it cannot decide whether a payment succeeded."
+  tradeoff="The buyer may see a pending status until Bonum's webhook arrives. Bonum's invoice IDs differ between the API and the webhook, so a payment is matched on its own ID and amount."
+>
+  The webhook checks Bonum's HMAC-SHA256 checksum, then grants the course or lesson and marks the
+  payment paid. Granting comes first and repeats are ignored, so a resent webhook finishes the job
+  without granting twice. The return page only shows the result.
+  {/* src: chinggis src/routes/api/bonum/webhook/+server.ts; src/lib/server/bonumWebhook.ts; src/lib/server/bonum.ts settle(); commit d5fe69f */}
+</Decision>
+
 <Shot
   src={mobile}
   device="mobile"
@@ -74,6 +87,6 @@ video delivery on Cloudflare Workers, D1 and R2.
 
 ## Outcome
 
-The site is live at chinggis-mindset.com. Admins can publish lessons and courses and grant access to
-accounts. Checkout is still manual; payment integration remains future work.
-{/* src: live site, 2026-11-23; chinggis README.md; src/routes/admin/access/+page.server.ts */}
+The site is live at chinggis-mindset.com. Admins publish lessons and courses, and buyers pay
+through Bonum and get access as soon as the payment webhook arrives.
+{/* src: live site, 2026-11-23; payments working per the owner, 2026-12-02; chinggis src/lib/server/bonum.ts */}
