@@ -1,8 +1,8 @@
 ---
 /**
  * A plain bar on the ground: wordmark, section links, language, theme and
- * crewmate toggles, the CV and the one action. Below desktop width the
- * section links, CV and contact move into a <details> menu, so it opens
+ * crewmate toggles, the resume and the one action. Below desktop width the
+ * section links, resume and contact move into a <details> menu, so it opens
  * without JavaScript.
  */
 import { LOCALES, localeUrl, t, type Locale } from "../i18n/ui";
@@ -22,7 +22,7 @@ const links = [
   { href: `${home}#expertise`, label: t(locale, "expertise") },
   { href: `${home}#about`, label: t(locale, "about") },
 ];
-const cv = `${import.meta.env.BASE_URL}${person.resume}`;
+const resume = `${import.meta.env.BASE_URL}${person.resume}`;
 const contact = `${home}#contact`;
 ---
 
@@ -104,7 +104,7 @@ const contact = `${home}#contact`;
         </svg>
       </button>
 
-      <a class="btn wide" href={cv} target="_blank" rel="noopener">
+      <a class="btn wide" href={resume} target="_blank" rel="noopener">
         {/* Lucide "external-link". */}
         <svg
           viewBox="0 0 24 24"
@@ -147,7 +147,7 @@ const contact = `${home}#contact`;
             </ul>
           </nav>
           <div class="panel-actions">
-            <a class="btn" href={cv} target="_blank" rel="noopener">
+            <a class="btn" href={resume} target="_blank" rel="noopener">
               {t(locale, "viewResume")}
             </a>
             <a class="btn lime" href={contact}>

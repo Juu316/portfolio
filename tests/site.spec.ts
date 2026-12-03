@@ -202,7 +202,7 @@ test("the theme toggle switches to light and the choice survives a reload", asyn
   await expect(html).not.toHaveAttribute("data-theme", "light");
 });
 
-test("header: section links, CV view and contact from a case study", async ({ page }, testInfo) => {
+test("header: section links, resume view and contact from a case study", async ({ page }, testInfo) => {
   await page.goto("en/projects/shuren/");
   const header = page.locator(".site-header");
   if (testInfo.project.name === "mobile") {
@@ -220,10 +220,10 @@ test("header: section links, CV view and contact from a case study", async ({ pa
       `/portfolio/en/#${hash}`,
     );
   }
-  const cv = header.getByRole("link", { name: "View resume" });
-  await expect(cv).toHaveAttribute("href", "/portfolio/resume.pdf");
-  await expect(cv).toHaveAttribute("target", "_blank");
-  await expect(cv).not.toHaveAttribute("download");
+  const resumeLink = header.getByRole("link", { name: "View resume" });
+  await expect(resumeLink).toHaveAttribute("href", "/portfolio/resume.pdf");
+  await expect(resumeLink).toHaveAttribute("target", "_blank");
+  await expect(resumeLink).not.toHaveAttribute("download");
   await expect(header.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute(
     "href",
     "/portfolio/en/#contact",

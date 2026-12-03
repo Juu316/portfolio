@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Usukh-Erdene Choijamts | Full-Stack Software Engineer</title>
+    <meta name="author" content="Usukh-Erdene Choijamts" />
+    <!-- Source of public/resume.pdf. Rebuild: bun run resume -->
+    <style>
+      @font-face {
+        font-family: Lato;
+        font-weight: 400;
+        src: url(https://cdn.jsdelivr.net/npm/lato-font@3.0.0/fonts/lato-normal/lato-normal.woff);
+      }
+      @font-face {
+        font-family: Lato;
+        font-weight: 500;
+        src: url(https://cdn.jsdelivr.net/npm/lato-font@3.0.0/fonts/lato-medium/lato-medium.woff);
+      }
+      @font-face {
+        font-family: Lato;
+        font-weight: 600;
+        src: url(https://cdn.jsdelivr.net/npm/lato-font@3.0.0/fonts/lato-semibold/lato-semibold.woff);
+      }
+      @font-face {
+        font-family: Lato;
+        font-weight: 700;
+        src: url(https://cdn.jsdelivr.net/npm/lato-font@3.0.0/fonts/lato-bold/lato-bold.woff);
+      }
+      @font-face {
+        font-family: Lato;
+        font-weight: 800;
+        src: url(https://cdn.jsdelivr.net/npm/lato-font@3.0.0/fonts/lato-heavy/lato-heavy.woff);
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      :root {
+        --navy: #102b3f;
+        --teal: #127e83;
+        --ink: #182a39;
+        --muted: #4e6374;
+        --grey: #6b7b86;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      /* Lato's ascent + descent is 1.2em, so with line-height 1.2 a box's top is its glyph top. */
+      body {
+        width: 595.28pt;
+        height: 841.89pt;
+        padding: 32pt 47.28pt 0 47pt;
+        font-family: Lato, sans-serif;
+        line-height: 1.2;
+        color: var(--ink);
+        border-top: 5.2pt solid var(--navy);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .kicker {
+        margin-top: -5.2pt;
+        font: 700 8.3pt Lato;
+        letter-spacing: 0.15em;
+        color: var(--teal);
+      }
+      h1 {
+        margin-top: 13pt;
+        font: 800 30.2pt/1.2 Lato;
+        color: var(--navy);
+      }
+      .title {
+        margin-top: 6.8pt;
+        font: 600 12.3pt/1.2 Lato;
+        color: var(--teal);
+      }
+      .place {
+        font-size: 9.4pt;
+        color: var(--grey);
+      }
+      .contact {
+        font-size: 9.4pt;
+        color: var(--muted);
+      }
+      .contact span:first-child {
+        display: inline-block;
+        width: 108pt;
+      }
+      .contact + .contact span:first-child {
+        width: 110pt;
+      }
+      .c1 {
+        margin-top: 13.2pt;
+      }
+      .c2 {
+        margin-top: 5.7pt;
+      }
+      hr {
+        margin-top: 12.6pt;
+        border: 0;
+        border-top: 1.4pt solid var(--navy);
+      }
+      h2 {
+        position: relative;
+        padding-left: 13.2pt;
+        font: 700 9.5pt/1.2 Lato;
+        letter-spacing: 0.16em;
+        color: var(--navy);
+      }
+      h2::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3.2pt;
+        height: 11.2pt;
+        background: var(--teal);
+      }
+      .profile {
+        margin-top: 12.7pt;
+      }
+      .profile + p {
+        margin-top: 8.4pt;
+        font-size: 9.6pt;
+        line-height: 14pt;
+      }
+      .experience {
+        margin-top: 30.2pt;
+      }
+      .job {
+        margin-top: 15.2pt;
+      }
+      .experience + .job {
+        margin-top: 14.6pt;
+      }
+      .job .row b {
+        font-size: 11.1pt;
+        color: var(--navy);
+      }
+      .job .row span {
+        font: 500 9.4pt Lato;
+        color: var(--grey);
+      }
+      .org {
+        margin-top: 4.7pt;
+        font: 600 9.2pt/1.2 Lato;
+        color: var(--teal);
+      }
+      ul {
+        margin-top: 3.7pt;
+        list-style: none;
+      }
+      li {
+        position: relative;
+        padding-left: 13pt;
+        font-size: 9.6pt;
+        line-height: 16pt;
+      }
+      li + li {
+        margin-top: 7.6pt;
+      }
+      li::before {
+        content: "";
+        position: absolute;
+        left: 1.1pt;
+        top: 6.5pt;
+        width: 3.4pt;
+        height: 3.4pt;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+      .skills {
+        margin-top: 19.2pt;
+      }
+      dl {
+        margin-top: 4.7pt;
+        display: grid;
+        grid-template-columns: 108pt 1fr;
+        line-height: 23pt;
+        align-items: baseline;
+      }
+      dt {
+        padding-left: 1pt;
+        font-weight: 700;
+        font-size: 9.1pt;
+        color: var(--navy);
+      }
+      dd {
+        font-size: 9.3pt;
+        color: var(--muted);
+      }
+      .foot {
+        margin-top: 14.9pt;
+        padding-top: 11.2pt;
+        border-top: 0.8pt solid #dde3e8;
+        grid-template-columns: 103pt 1fr;
+        line-height: 21pt;
+      }
+      .foot dt {
+        padding: 0;
+        font-size: 9.2pt;
+        letter-spacing: 0.1em;
+      }
+      .foot dd {
+        font-size: 9pt;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="kicker">SOFTWARE ENGINEERING / RESUME</p>
+    <h1>Usukh-Erdene Choijamts</h1>
+    <div class="row">
+      <p class="title">Full-Stack Software Engineer</p>
+      <p class="place">Ulaanbaatar, Mongolia</p>
+    </div>
+    <p class="contact c1">
+      <span><a href="mailto:iikii427@proton.me">iikii427@proton.me</a></span
+      ><a href="tel:+97680383316">+976 8038 3316</a>
+    </p>
+    <p class="contact c2">
+      <span><a href="https://github.com/Juu316">github.com/Juu316</a></span
+      ><a href="https://juu316.github.io/portfolio">juu316.github.io/portfolio</a>
+    </p>
+    <hr />
+
+    <h2 class="profile">PROFILE</h2>
+    <p>
+      Full-Stack Software Engineer experienced in building production booking, payment, and
+      e-commerce systems.<br />Skilled in TypeScript, React, SvelteKit, Node.js, and database
+      architecture.
+    </p>
+
+    <h2 class="experience">EXPERIENCE</h2>
+    <section class="job">
+      <div class="row"><b>Full-Stack Software Engineer</b><span>Dec 2025 – Present</span></div>
+      <p class="org">
+        Mon Thai Sino Group LLC&nbsp; / &nbsp;<a href="https://global-travel.mn">global-travel.mn</a
+        >&nbsp; · &nbsp;<a href="https://www.orchuulga.mn">orchuulga.mn</a>
+      </p>
+      <ul>
+        <li>
+          Led a two-person team building global-travel.mn's booking, e-contract, and QPay/HiPay
+          payment platform.
+        </li>
+        <li>
+          Built an AI customer assistant, real-time chat, and an Expo mobile app with push
+          notifications.
+        </li>
+        <li>
+          Built orchuulga.mn's translation ordering platform: OCR word counts, instant quotes, QPay,
+          and staff dashboards.
+        </li>
+        <li>
+          Rewrote orchuulga.mn from scratch in SvelteKit, replacing compromised WordPress while
+          keeping URLs and SEO.
+        </li>
+      </ul>
+    </section>
+    <section class="job">
+      <div class="row"><b>Freelance Developer</b><span>Nov 2026 – Present</span></div>
+      <p class="org">
+        Chinggis Mindset&nbsp; / &nbsp;<a href="https://chinggis-mindset.com"
+          >chinggis-mindset.com</a
+        >
+      </p>
+      <ul>
+        <li>
+          Built and launched a video course platform with SvelteKit on Cloudflare Workers, D1, and
+          R2.
+        </li>
+        <li>
+          Integrated Bonum checkout with signed payment webhooks and access-checked video streaming.
+        </li>
+      </ul>
+    </section>
+    <section class="job">
+      <div class="row"><b>Freelance Developer</b><span>Aug – Oct 2026</span></div>
+      <p class="org">Shuren Goyol&nbsp; / &nbsp;<a href="https://shuren.mn">shuren.mn</a></p>
+      <ul>
+        <li>
+          Independently built shuren.mn's e-commerce storefront and admin portal using SvelteKit.
+        </li>
+        <li>
+          Integrated Wire.mn to support multiple payment methods with secure payment verification.
+        </li>
+      </ul>
+    </section>
+
+    <h2 class="skills">TECHNICAL SKILLS</h2>
+    <dl>
+      <dt>Frontend</dt>
+      <dd>TypeScript · SvelteKit · React · Next.js · Tailwind CSS · HTML/CSS</dd>
+      <dt>Backend</dt>
+      <dd>Node.js · Express · Java · Go · Socket.IO</dd>
+      <dt>Data</dt>
+      <dd>PostgreSQL · MongoDB · SQLite · Prisma · Drizzle ORM</dd>
+      <dt>Infrastructure</dt>
+      <dd>AWS · Cloudflare Workers · Railway</dd>
+      <dt>Testing</dt>
+      <dd>Vitest · Playwright</dd>
+      <dt>Tools</dt>
+      <dd>Git · Linux · Claude Code</dd>
+    </dl>
+
+    <dl class="foot">
+      <dt>EDUCATION</dt>
+      <dd>Pinecone Academy&nbsp; · &nbsp;Full Stack Software Engineer Bootcamp (2024–2025)</dd>
+      <dt>LANGUAGES</dt>
+      <dd>English (Fluent, IELTS 7.0)&nbsp; · &nbsp;Japanese (Beginner)</dd>
+    </dl>
+  </body>
+</html>

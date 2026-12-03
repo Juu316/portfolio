@@ -2,8 +2,8 @@
  * Everything about the person, in both languages. Project copy is NOT here;
  * it lives in src/content/projects/<slug>/<locale>.mdx.
  *
- * Sources: the owner's CV (2026-08-24), git history and the projects' own repos.
- * Nothing private from the CV (ID number, birth date, salary) goes here. The
+ * Sources: the owner's resume (2026-08-24), git history and the projects' own repos.
+ * Nothing private from the resume (ID number, birth date, salary) goes here. The
  * phone number below was supplied by the owner for publishing.
  */
 import type { Locale } from "../i18n/ui";
@@ -62,13 +62,13 @@ export function statementText(locale: Locale) {
   return statement[locale].map((part) => (typeof part === "string" ? part : part.text)).join("");
 }
 
-/** src: owner CV 2026-08-24 ("Бүтэн цагийн"). Set to null to hide. */
+/** src: owner resume 2026-08-24 ("Бүтэн цагийн"). Set to null to hide. */
 export const availability: Localized | null = null;
 
 /** TODO(owner): how fast you usually reply, e.g. "within a day". Null hides it. */
 export const replyTime: Localized | null = null;
 
-/** src: owner CV 2026-08-24 (intro paragraph) and git history. */
+/** src: owner resume 2026-08-24 (intro paragraph) and git history. */
 export const about: Localized<string[]> = {
   mn: [
     "Pinecone Academy-г Full Stack Software Engineer мэргэжлээр төгссөн. 6 сарын сургалт, 2 сарын дадлагын хугацаанд React, Next.js, MongoDB, PostgreSQL дээр багийн болон хувийн олон төсөл хийсэн.",
@@ -82,7 +82,7 @@ export const about: Localized<string[]> = {
   ],
 };
 
-/** Repo-backed technologies, plus the ones listed in the owner's CV (2026-08-24)
+/** Repo-backed technologies, plus the ones listed in the owner's resume (2026-08-24)
  * and Java, Spring Boot and Go added by the owner (2026-10-10), and AWS added by
  * the owner (2026-10-15). */
 export const expertise: { group: Localized; items: string[] }[] = [
@@ -135,7 +135,7 @@ type Entry = {
   points?: Localized<string[]>;
 };
 
-/** src: owner CV 2026-08-24. */
+/** src: owner resume 2026-08-24. */
 export const experience: Entry[] = [
   {
     start: 2026,
@@ -150,7 +150,7 @@ export const experience: Entry[] = [
   },
   {
     start: 2026,
-    // src: owner CV 2026-10-10 ("Freelance Developer — Shuren Goyol jewelry shop").
+    // src: owner resume 2026-10-10 ("Freelance Developer — Shuren Goyol jewelry shop").
     period: "2026.08 – 2026.10",
     org: { mn: "Шүрэн Гоёл үнэт эдлэлийн дэлгүүр", en: "Shuren Goyol jewelry shop" },
     role: { mn: "Гэрээт хөгжүүлэгч", en: "Freelance developer" },
@@ -186,7 +186,7 @@ export const experience: Entry[] = [
 ];
 
 /**
- * src: owner CV 2026-08-24. The owner confirmed neither bachelor's
+ * src: owner resume 2026-08-24. The owner confirmed neither bachelor's
  * programme was completed, so they read as "studied", never "graduated".
  */
 export const education: Entry[] = [
@@ -220,12 +220,12 @@ export const education: Entry[] = [
 ];
 
 /**
- * TODO(owner): add certificates here (name, issuer, year, link). The CV lists
+ * TODO(owner): add certificates here (name, issuer, year, link). The resume lists
  * none, so the list is empty and the homepage hides the section.
  */
 export const certificates: { name: Localized; issuer: string; year: number; url?: string }[] = [];
 
-/** src: owner CV 2026-08-24. */
+/** src: owner resume 2026-08-24. */
 export const languages: { flag: FlagCode; text: Localized }[] = [
   {
     flag: "GB",

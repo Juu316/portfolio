@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "test": "playwright test",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "resume": "node resume/build.mjs"
   },
   "engines": {
     "node": ">=22.12"

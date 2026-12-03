@@ -22,7 +22,7 @@ export const ui = {
     experience: "Ажлын туршлага",
     education: "Боловсрол",
     languages: "Хэл",
-    viewResume: "CV үзэх",
+    viewResume: "Resume үзэх",
     about: "Миний тухай",
     contact: "Холбоо барих",
     switchLanguageLabel: "Англиар үзэх",
