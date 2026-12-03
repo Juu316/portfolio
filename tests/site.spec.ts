@@ -202,7 +202,9 @@ test("the theme toggle switches to light and the choice survives a reload", asyn
   await expect(html).not.toHaveAttribute("data-theme", "light");
 });
 
-test("header: section links, resume view and contact from a case study", async ({ page }, testInfo) => {
+test("header: section links, resume view and contact from a case study", async ({
+  page,
+}, testInfo) => {
   await page.goto("en/projects/shuren/");
   const header = page.locator(".site-header");
   if (testInfo.project.name === "mobile") {
