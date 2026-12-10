@@ -260,7 +260,7 @@ test("hero names the live sites and links the clients to their case studies", as
     "global-travel.mn",
     "shuren.mn",
     "orchuulga.mn",
-    "degfim.nova-shop.workers.dev",
+    "degfim.magixx.workers.dev",
     "chinggis-mindset.com",
   ]) {
     const link = shipped.getByRole("link", { name: domain });

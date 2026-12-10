@@ -50,8 +50,8 @@ const SHOTS = {
     { name: "home-mobile", url: "https://www.orchuulga.mn/", viewport: MOBILE },
   ],
   degfim: [
-    { name: "home", url: "https://degfim.nova-shop.workers.dev/", viewport: DESKTOP },
-    { name: "home-mobile", url: "https://degfim.nova-shop.workers.dev/", viewport: MOBILE },
+    { name: "home", url: "https://degfim.magixx.workers.dev/", viewport: DESKTOP },
+    { name: "home-mobile", url: "https://degfim.magixx.workers.dev/", viewport: MOBILE },
   ],
   movie: [
     { name: "home", url: "https://movie-web-app.magixx.workers.dev/", viewport: DESKTOP },
