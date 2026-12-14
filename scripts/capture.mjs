@@ -54,8 +54,12 @@ const SHOTS = {
     { name: "home-mobile", url: "https://degfim.magixx.workers.dev/", viewport: MOBILE },
   ],
   movie: [
-    { name: "home", url: "https://movie-web-app.magixx.workers.dev/", viewport: DESKTOP },
-    { name: "home-mobile", url: "https://movie-web-app.magixx.workers.dev/", viewport: MOBILE },
+    { name: "home", url: "https://movie-web-app-production.up.railway.app/", viewport: DESKTOP },
+    {
+      name: "home-mobile",
+      url: "https://movie-web-app-production.up.railway.app/",
+      viewport: MOBILE,
+    },
   ],
   chinggis: [
     { name: "home", url: "https://chinggis-mindset.com/", viewport: DESKTOP },
